@@ -104,18 +104,14 @@ export class GetMissionReport {
   async execute(playerId: string, enrollmentId: string): Promise<MissionReportView> {
     const record = await this.reports.findByEnrollment(enrollmentId)
 
-    if (record !== null && record.report.playerId === playerId) {
+    if (record?.report.playerId === playerId) {
       return reportViewOf(record)
     }
 
     const enrollment = await this.enrollments.findById(enrollmentId)
 
     // CA-04: una mision en curso todavia no tiene reporte.
-    if (
-      enrollment !== null &&
-      enrollment.playerId === playerId &&
-      isActiveEnrollment(enrollment.status)
-    ) {
+    if (enrollment?.playerId === playerId && isActiveEnrollment(enrollment.status)) {
       throw new ReportNotAvailableError(enrollmentId, enrollment.endsAt)
     }
 
