@@ -20,15 +20,15 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "jest",
-    "test:unit": "jest --selectProjects unit",
-    "test:integration": "jest --selectProjects integration",
-    "test:coverage": "jest --coverage",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js --selectProjects unit",
+    "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js --selectProjects integration",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "migrate": "node dist/infrastructure/persistence/migrate.js",
-    "test:db": "jest --config jest.db.config.ts --coverage",
-    "test:e2e:chain": "jest --config jest.e2e.config.ts --coverage --testPathPatterns hu-09-chain",
-    "test:e2e:hu72": "jest --config jest.e2e.config.ts --runInBand --testPathPatterns hu-72-combat-missions",
-    "test:e2e:hu10": "jest --config jest.e2e.config.ts --runInBand --testPathPatterns hu-10-settlement"
+    "test:db": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.db.config.ts --coverage",
+    "test:e2e:chain": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.e2e.config.ts --coverage --testPathPatterns hu-09-chain",
+    "test:e2e:hu72": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.e2e.config.ts --runInBand --testPathPatterns hu-72-combat-missions",
+    "test:e2e:hu10": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.e2e.config.ts --runInBand --testPathPatterns hu-10-settlement"
   },
   "dependencies": {
     "@nestjs/common": "11.2.14",
