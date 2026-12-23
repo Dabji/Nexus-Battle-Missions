@@ -1,8 +1,8 @@
 # HU-75 — Niveles de dificultad escalonada (Missions)
 
-- **Task:** HU-75.2 ([Management #384](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/384)).
-- **Historia:** [HU-75 #60](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/60) · EPIC-08 · RF-75.
-- **Contrato del que parte:** el contrato y el diseño HU-75.1 están en revisión en [Infrastructure #154](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/154); el GET de esta entrega está en `develop` de Missions y la matrícula con `difficulty` sigue en la PR #15.
+- **Task:** HU-75.2 ([Management #384](https://github.com/Dabji/Nexus-Battle-Management/issues/384)).
+- **Historia:** [HU-75 #60](https://github.com/Dabji/Nexus-Battle-Management/issues/60) · EPIC-08 · RF-75.
+- **Contrato del que parte:** el contrato y el diseño HU-75.1 están en revisión en [Infrastructure #154](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/154); el GET de esta entrega está en `develop` de Missions y la matrícula con `difficulty` sigue en la PR #15.
 - **Fuente funcional:** HU-75 y la sección 7.8.11 del documento del curso.
 
 ## Qué implementa esta entrega
@@ -50,7 +50,7 @@ conversión de `rewardTier` en entregas sigue en HU-10.
 | Responder 404 a una misión que no está en el catálogo                                        | Contenido del catálogo en PostgreSQL. El tablón de HU-70 ya existe, pero en producción está vacío: validar hoy dejaría esta ruta en 404 para toda misión                  |
 | Registrar niveles completados en producción                                                  | La ruta de simulación de Combat. HU-72.2 ya registra el _clear_ al cerrar con éxito (solo `COMPLETED` cuenta, propuesta P-D1), pero sin Combat ninguna misión se completa |
 | Aplicar el multiplicador a los enemigos                                                      | Combat. HU-72.2 ya se lo envía en cada solicitud de simulación                                                                                                            |
-| Montos y objetos por `rewardTier`                                                            | HU-10 ([#19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/19))                                                                                       |
+| Montos y objetos por `rewardTier`                                                            | HU-10 ([#19](https://github.com/Dabji/Nexus-Battle-Management/issues/19))                                                                                                 |
 | Qué estadísticas escalan, su redondeo, los parámetros de Mítico y la nomenclatura del tablón | Decisiones del PO                                                                                                                                                         |
 
 Hasta que Combat publique la simulación, ninguna misión se completa en producción: la tabla sigue vacía y todo jugador ve solo Normal disponible. Es el estado real del sistema, no un fallo.

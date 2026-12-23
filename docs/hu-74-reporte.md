@@ -1,8 +1,8 @@
 # HU-74 — Reporte e historial de misiones (Missions)
 
-- **Task:** HU-74.2 ([Management #380](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/380)).
-- **Historia:** [HU-74 #59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/59) · EPIC-08 · RF-74.
-- **Contrato del que parte:** [hu-74-mission-report-v1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-74-mission-report-v1.md) y el [diseño](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/architecture/hu-74-reporte-mision.md) de la Task HU-74.1 ([#379](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/379)), en revisión en [Infrastructure #135](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/135).
+- **Task:** HU-74.2 ([Management #380](https://github.com/Dabji/Nexus-Battle-Management/issues/380)).
+- **Historia:** [HU-74 #59](https://github.com/Dabji/Nexus-Battle-Management/issues/59) · EPIC-08 · RF-74.
+- **Contrato del que parte:** [hu-74-mission-report-v1](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-74-mission-report-v1.md) y el [diseño](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/architecture/hu-74-reporte-mision.md) de la Task HU-74.1 ([#379](https://github.com/Dabji/Nexus-Battle-Management/issues/379)), en revisión en [Infrastructure #135](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/135).
 - **Fuente funcional:** HU-74 y la sección 7.8.8 (reporte e historial) del documento del curso.
 
 ## Qué implementa esta entrega

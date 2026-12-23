@@ -65,7 +65,7 @@ jobs:
       - name: Checkout de Combat
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Nexus-Battle-VI/Nexus-Battle-Combat
+          repository: Dabji/Nexus-Battle-Combat
           ref: ${{ inputs.combat_ref || 'develop' }}
           path: ${{ env.COMBAT_DIR }}
           persist-credentials: false
@@ -73,7 +73,7 @@ jobs:
       - name: Checkout de Player-Inventory
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Nexus-Battle-VI/Nexus-Battle-Player-Inventory
+          repository: Dabji/Nexus-Battle-Player-Inventory
           ref: ${{ inputs.inventory_ref || 'develop' }}
           path: ${{ env.INVENTORY_DIR }}
           persist-credentials: false
@@ -81,7 +81,7 @@ jobs:
       - name: Checkout de Wallet
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Nexus-Battle-VI/Nexus-Battle-Wallet
+          repository: Dabji/Nexus-Battle-Wallet
           ref: ${{ inputs.wallet_ref || 'develop' }}
           path: ${{ env.WALLET_DIR }}
           persist-credentials: false
