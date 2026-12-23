@@ -79,7 +79,7 @@ jobs:
       - name: Checkout de Combat
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Nexus-Battle-VI/Nexus-Battle-Combat
+          repository: Dabji/Nexus-Battle-Combat
           # `inputs` esta vacio en `pull_request` y en `push`, y ahi manda `develop`.
           ref: ${{ inputs.combat_ref || 'develop' }}
           path: ${{ env.COMBAT_DIR }}
@@ -88,7 +88,7 @@ jobs:
       - name: Checkout de Player/Inventory
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Nexus-Battle-VI/Nexus-Battle-Player-Inventory
+          repository: Dabji/Nexus-Battle-Player-Inventory
           ref: ${{ inputs.inventory_ref || 'develop' }}
           path: ${{ env.INVENTORY_DIR }}
           persist-credentials: false

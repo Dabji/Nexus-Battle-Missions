@@ -1,8 +1,8 @@
 # HU-71 — Configuración de rotaciones de habilidades (Missions)
 
-- **Task:** HU-71.2 ([Management #370](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/370)).
-- **Historia:** [HU-71 #56](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/56) · EPIC-08 · RF-71.
-- **Contrato del que parte:** [hu-71-mission-strategy-v1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-71-mission-strategy-v1.md) y el [diseño](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/architecture/hu-71-rotaciones-habilidades.md) de la Task HU-71.1 ([#369](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/369)), en revisión en [Infrastructure #133](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/133).
+- **Task:** HU-71.2 ([Management #370](https://github.com/Dabji/Nexus-Battle-Management/issues/370)).
+- **Historia:** [HU-71 #56](https://github.com/Dabji/Nexus-Battle-Management/issues/56) · EPIC-08 · RF-71.
+- **Contrato del que parte:** [hu-71-mission-strategy-v1](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-71-mission-strategy-v1.md) y el [diseño](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/architecture/hu-71-rotaciones-habilidades.md) de la Task HU-71.1 ([#369](https://github.com/Dabji/Nexus-Battle-Management/issues/369)), en revisión en [Infrastructure #133](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/133).
 - **Fuente funcional:** HU-71 y las secciones 7.8.5 (rotaciones y lógica de decisión) y 7.8.12 (configuraciones guardadas) del documento del curso.
 
 ## Qué implementa esta entrega

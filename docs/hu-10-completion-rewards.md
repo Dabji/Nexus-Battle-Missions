@@ -1,6 +1,6 @@
 # HU-10.4 — Recompensas de finalización: forma y snapshot (Missions)
 
-Missions modela y **congela** las recompensas de finalización de una misión. Esta página resume la forma que implementa este servicio; el contrato vive en Infrastructure y **no se duplica aquí**: [`hu-10-mission-completion-reward-v1` §4-§6](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-10-mission-completion-reward-v1.md).
+Missions modela y **congela** las recompensas de finalización de una misión. Esta página resume la forma que implementa este servicio; el contrato vive en Infrastructure y **no se duplica aquí**: [`hu-10-mission-completion-reward-v1` §4-§6](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-10-mission-completion-reward-v1.md).
 
 **Esta Task NO entrega nada**: no llama a Wallet, ni al endpoint de XP de HU-10, ni a `inventory/grants`, y no crea líneas del reporte. La liquidación y sus entregas son de HU-10.5.
 

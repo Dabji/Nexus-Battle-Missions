@@ -1,8 +1,8 @@
 # HU-73 — Encuentro con enemigo Máster (Missions)
 
-- **Task:** HU-73.2 ([Management #377](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/377)).
-- **Historia:** [HU-73 #58](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/58) · EPIC-08 · RF-73.
-- **Contrato del que parte:** [hu-73-master-encounter-v1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-73-master-encounter-v1.md) y el [diseño](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/architecture/hu-73-encuentro-master.md) de la Task HU-73.1 ([#376](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/376)), en revisión en [Infrastructure #134](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/134).
+- **Task:** HU-73.2 ([Management #377](https://github.com/Dabji/Nexus-Battle-Management/issues/377)).
+- **Historia:** [HU-73 #58](https://github.com/Dabji/Nexus-Battle-Management/issues/58) · EPIC-08 · RF-73.
+- **Contrato del que parte:** [hu-73-master-encounter-v1](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-73-master-encounter-v1.md) y el [diseño](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/architecture/hu-73-encuentro-master.md) de la Task HU-73.1 ([#376](https://github.com/Dabji/Nexus-Battle-Management/issues/376)), en revisión en [Infrastructure #134](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/134).
 - **Fuente funcional:** HU-73 y las secciones 7.8.3, 7.8.4 y 7.8.14 del documento del curso.
 
 ## Qué implementa esta entrega
