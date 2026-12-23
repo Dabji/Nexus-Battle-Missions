@@ -5,9 +5,9 @@ una misión. Implementa las Tasks **HU-09.4** (la coordinación) y **HU-09.5** (
 experiencia en el reporte) sobre el contrato `hu-09-experience-reward-v1` (§4.1,
 §5.2, §6, §7 y §9).
 
-Trazabilidad: [HU-09 #18](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/18) ·
-[TASK HU-09.4 #442](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/442) ·
-[TASK HU-09.5 #443](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/443).
+Trazabilidad: [HU-09 #18](https://github.com/Dabji/Nexus-Battle-Management/issues/18) ·
+[TASK HU-09.4 #442](https://github.com/Dabji/Nexus-Battle-Management/issues/442) ·
+[TASK HU-09.5 #443](https://github.com/Dabji/Nexus-Battle-Management/issues/443).
 Contrato: `Nexus-Battle-Infrastructure/docs/contracts/hu-09-experience-reward-v1.md`.
 
 ## Qué hace Missions y qué no
@@ -182,7 +182,7 @@ el ref elegido queda escrito en el ambiente del reporte.
 La evidencia publicable vive en
 `Nexus-Battle-Infrastructure/docs/evidence/HU-09-experiencia-por-derrota-de-un-rival.md`, con
 la tabla de qué piezas fueron reales y cuáles simuladas y el
-[reporte de ejecución](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/evidence/hu-09-ejecucion-e2e.json).
+[reporte de ejecución](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/evidence/hu-09-ejecucion-e2e.json).
 
 ## Configuración
 

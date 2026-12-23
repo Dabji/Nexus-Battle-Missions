@@ -20,9 +20,9 @@ vez dentro de la orquestación, pero no presenta como acreditada la frontera HTT
 real de compromiso/liberación con Player/Inventory. Esa frontera conserva su
 cobertura focalizada y queda pendiente de una cadena transversal sin dobles.
 
-- **Task:** HU-72.2 ([Management #374](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/374)).
-- **Historia:** [HU-72 #57](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/57) · EPIC-08 · RF-72.
-- **Contrato del que parte:** [hu-72-mission-simulation-v1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-72-mission-simulation-v1.md) y el [diseño](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/architecture/hu-72-simulacion-mision.md) de la Task HU-72.1 ([#373](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/373)), en revisión en [Infrastructure #132](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/132).
+- **Task:** HU-72.2 ([Management #374](https://github.com/Dabji/Nexus-Battle-Management/issues/374)).
+- **Historia:** [HU-72 #57](https://github.com/Dabji/Nexus-Battle-Management/issues/57) · EPIC-08 · RF-72.
+- **Contrato del que parte:** [hu-72-mission-simulation-v1](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-72-mission-simulation-v1.md) y el [diseño](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/architecture/hu-72-simulacion-mision.md) de la Task HU-72.1 ([#373](https://github.com/Dabji/Nexus-Battle-Management/issues/373)), en revisión en [Infrastructure #132](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/132).
 - **Fuente funcional:** HU-72 y las secciones 7.8.1, 7.8.5, 7.8.6, 7.8.8 y 7.8.12 del documento del curso.
 
 ## Qué implementa esta entrega

@@ -1,8 +1,8 @@
 # HU-70 — Matriculación en una misión (Missions)
 
-- **Task:** HU-70.2 ([Management #366](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/366)).
-- **Historia:** [HU-70 #55](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/55) · EPIC-08 · RF-70.
-- **Diseño de partida:** [Infrastructure #131](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/131) documentó HU-70.1 y fue cerrada sin merge; sus archivos aún no están en `develop`. Esta rama implementa la matrícula y añade `difficulty` de HU-75 (contrato actualizado en [Infrastructure #154](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/154), en revisión) y `strategyVersion` de HU-71 ([Infrastructure #133](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/133), apilada sobre el diseño de HU-70).
+- **Task:** HU-70.2 ([Management #366](https://github.com/Dabji/Nexus-Battle-Management/issues/366)).
+- **Historia:** [HU-70 #55](https://github.com/Dabji/Nexus-Battle-Management/issues/55) · EPIC-08 · RF-70.
+- **Diseño de partida:** [Infrastructure #131](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/131) documentó HU-70.1 y fue cerrada sin merge; sus archivos aún no están en `develop`. Esta rama implementa la matrícula y añade `difficulty` de HU-75 (contrato actualizado en [Infrastructure #154](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/154), en revisión) y `strategyVersion` de HU-71 ([Infrastructure #133](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/133), apilada sobre el diseño de HU-70).
 - **Fuente funcional:** HU-70 y la sección 7.8 del documento del curso. El ejemplo es la misión de 7.8.14.
 
 ## Qué implementa esta entrega
