@@ -175,9 +175,9 @@ XP (la bitácora de esa simulación es un doble que recorta la del doble de desa
 tiradas de Combat y la acreditación de Player/Inventory son reales).
 
 **En CI.** El workflow `cadena-hu-09.yml` clona los tres repositorios y publica el reporte
-como artefacto. Prueba el `develop` de los hermanos, así que acepta `combat_ref` e
-`inventory_ref` por `workflow_dispatch` para poder verificar el conjunto antes de mergearlo;
-el ref elegido queda escrito en el ambiente del reporte.
+como artefacto. Prueba el `develop` de los hermanos, y no acepta otra rama:
+ejecutar código de una rama cualquiera desde `main` permitiría envenenar la caché de Actions.
+El ref queda escrito en el ambiente del reporte.
 
 La evidencia publicable vive en
 `Nexus-Battle-Infrastructure/docs/evidence/HU-09-experiencia-por-derrota-de-un-rival.md`, con
