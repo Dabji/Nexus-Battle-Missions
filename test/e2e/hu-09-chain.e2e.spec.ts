@@ -1234,11 +1234,10 @@ describe('Cadena de experiencia de HU-09 (Task HU-09.6)', () => {
     // ejecuto de verdad en las dos.
     //
     // SI ESTE ASERTO ES EL QUE FALLA, casi siempre es lo mismo y conviene decirlo:
-    // la guarda de Combat vive en OTRO repositorio y la cadena clona su `develop`
-    // por defecto. Hasta que el control negativo no este en ese `develop`, el
+    // la guarda de Combat vive en OTRO repositorio y la cadena clona siempre su
+    // `develop`. Hasta que el control negativo no este en ese `develop`, el
     // conjunto que se esta probando no esta completo -- y eso es un rojo honesto,
-    // no un fallo de la cadena. Para probar el conjunto antes de mergear, se lanza
-    // el workflow a mano con `combat_ref` (o `inventory_ref`) apuntando a la rama.
+    // no un fallo de la cadena.
     const negativeControl = 'no es un colador'
     const withoutNegativeControl = guards
       .filter(({ result }) => !result.output.includes(negativeControl))
