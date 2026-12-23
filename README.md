@@ -1,155 +1,233 @@
-# Nexus-Battle-Missions
+<div align="center">
 
-Servicio de Nexus Battles VI para el bounded context **Missions**: misiones JcE, rotaciones, dificultad, reportes y logros.
+<img src="docs/media/logo.webp" alt="The Nexus Battles VI" width="420" />
 
-Implementa las misiones JcE asíncronas: tablón, matrícula del héroe, rotaciones de habilidades, niveles de dificultad, reportes, encuentros con Máster y logros. **No ejecuta reglas de combate**: pide la simulación a Combat.
+# 🗺️ Nexus Battles VI — Missions
 
-Este repositorio contiene código y Pull Requests. No contiene Issues ni Product Backlog: la fuente única de verdad es [Nexus-Battle-Management](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management).
+**Aventuras contra la máquina: misiones por tiempo, cuatro dificultades, jefes y reportes de batalla.**
 
-- **Decisión que lo crea:** [ADR-019](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/adr/ADR-019-sprint-2-bounded-contexts.md) (`Accepted`)
-- **Épicas:** [EPIC-08 Misiones](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8)
-- **Team propietario:** Team Beta
-- **Arquitectura interna:** Clean + Hexagonal ([ADR-002](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/adr/ADR-002-backend-stack.md))
-- **Base de datos:** PostgreSQL, propia y exclusiva ([ADR-005](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/adr/ADR-005-data-strategy.md))
-- **Puerto:** 3007
+<img src="https://img.shields.io/badge/NestJS-11-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS 11" />
+<img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
+<img src="https://img.shields.io/badge/PostgreSQL-datos-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL datos" />
+<img src="https://img.shields.io/badge/Pruebas-74%20archivos-C21325?style=for-the-badge&logo=jest&logoColor=white" alt="Pruebas 74 archivos" />
+<img src="https://img.shields.io/badge/Licencia-MIT-F2C14E?style=for-the-badge" alt="Licencia MIT" />
 
-## Estado
+<img src="docs/media/demo.gif" alt="Tablón de misiones, detalle de El Templo Olvidado y avance animado de la expedición" width="800" />
 
-La configuración jugable y el editor de misiones se describen en
-[docs/misiones-jugables.md](docs/misiones-jugables.md). La integración real
-requiere desplegar también los cambios correspondientes de Combat y
-Player/Inventory.
+[🎯 Qué hace](#-qué-hace) · [🧱 Arquitectura](#-arquitectura) · [🔥 Dificultad](#-dificultad) · [🔧 Cómo se hizo](#-cómo-se-hizo) · [🚀 Pruébalo](#-pruébalo-en-tu-equipo) · [🇺🇸 English](#-english)
 
-Desde el 2026-09-16 corre en producción en el nodo `app` y Caddy le envía `https://nexus.simuladorupbbga.app/api/v1/missions*`. Arranca, verifica identidad, firma y comprueba el contrato interno, expone sus sondas y conecta con su base, que ya existe con usuario propio.
+</div>
 
-**Primera ruta de negocio: HU-75** (Task HU-75.2, ver [docs/hu-75-mission-difficulty.md](docs/hu-75-mission-difficulty.md)). `mission_difficulty_clears` (migración `001-mission-difficulty-clears`) es la primera tabla. Cualquier otra ruta bajo el prefijo sigue respondiendo `404` desde NestJS hasta que la HU correspondiente la añada. Llega a producción con la siguiente promoción de `develop` a `main`.
+---
 
-**Tablón, detalle y matrícula: HU-70** (Task HU-70.2, ver [docs/hu-70-matriculacion.md](docs/hu-70-matriculacion.md)). `GET /api/v1/missions`, `GET /api/v1/missions/{missionId}` y `POST /api/v1/missions/{missionId}/enrollments`, con la migración `002-mission-enrollments`. La reserva del héroe depende de una ruta de Player/Inventory que todavía no existe: hasta que se publique, una matrícula queda `PENDING` y responde `503`.
+## 🎯 Qué hace
 
-**Estrategia de rotaciones: HU-71** (Task HU-71.2, ver [docs/hu-71-rotaciones.md](docs/hu-71-rotaciones.md)). `GET` y `PUT /api/v1/missions/{missionId}/strategies/{heroId}` guardan hasta tres rotaciones por jugador, héroe y misión, con versión optimista, y la matrícula congela una copia (migración `003-mission-strategies`). Validar las habilidades también depende de una ruta de Player/Inventory que no existe: hasta entonces, guardar responde `503`.
+En Missions envías a tu héroe a una expedición y vuelves cuando termina. Antes de salir ves tu **probabilidad de éxito**; al regresar, un **reporte** cuenta qué pasó en cada sala.
 
-**Simulación y cierre: HU-72** (Task HU-72.2, ver [docs/hu-72-simulacion.md](docs/hu-72-simulacion.md)). El planificador (`MISSION_EXECUTION_ENABLED`) pide a Combat la simulación real de cada misión iniciada, conserva una copia del contenido y la cierra al llegar `endsAt` (`COMPLETED` o `FAILED`), registra el _clear_ de HU-75 y libera al héroe. La configuración jugable y las dos misiones iniciales se cargan con la migración `010-playable-missions`.
+|                            |                                                                               |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| 📜 **Tres categorías**     | Historia, Desafío y Exploración                                               |
+| 🔥 **Cuatro dificultades** | Normal, Heroico, Legendario y Mítico; cada una se abre al superar la anterior |
+| 🔁 **Rotaciones**          | Hasta tres secuencias de habilidades para que el héroe pelee solo             |
+| 🔮 **Estimación**          | 30 simulaciones antes de partir                                               |
+| 👹 **Encuentros Máster**   | Jefes que pueden soltar una épica                                             |
+| 🏅 **Logros**              | Cinco criterios distintos, entregados una sola vez                            |
+| 🛠️ **Editor**              | Los administradores crean y publican misiones                                 |
 
-**Reporte e historial: HU-74** (Task HU-74.2, ver [docs/hu-74-reporte.md](docs/hu-74-reporte.md)). `GET /api/v1/missions/me/reports/{enrollmentId}`, `GET /api/v1/missions/me/history` y `GET /api/v1/missions/me/history/summary`. El reporte es una foto inmutable que nace en la transacción del cierre de HU-72 (migración `005-mission-reports`) e incluye el botín obtenido del jefe; el resumen agrega ese botín por jugador. Como ninguna misión se cierra en producción sin la ruta de Combat, todavía no hay reportes; los créditos y productos de Catalog llegarán con HU-10, y la experiencia, con HU-09.
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/media/misiones.webp" alt="Tablón de misiones en tema oscuro" /><br /><sub>Tablón de misiones</sub></td>
+<td align="center" width="50%"><img src="docs/media/misiones-claro.webp" alt="Tablón de misiones en tema claro" /><br /><sub>También en tema claro</sub></td>
+</tr>
+</table>
 
-**Encuentro con el Máster: HU-73** (Task HU-73.2, ver [docs/hu-73-master.md](docs/hu-73-master.md)). Sin rutas nuevas: la solicitud a Combat lleva el bloque `master` con la probabilidad del subtipo del héroe, el cierre guarda la evidencia de cada punto de evaluación (migración `006-mission-master-encounters`) y el planificador pide la épica de cada Máster derrotado a Player/Inventory, una sola vez. Player/Inventory todavía no acepta a `missions` en su ruta de entregas y la épica aún no es un producto de Catalog: hasta entonces, cada entrega queda pendiente y se reintenta.
+<sub>Las pantallas son de [Nexus-Battle-Web](https://github.com/Dabji/Nexus-Battle-Web), grabadas con datos de prueba.</sub>
 
-**Logros y reconocimientos: HU-76** (Task HU-76.2, ver [docs/hu-76-logros.md](docs/hu-76-logros.md)). `GET /api/v1/missions/me/achievements` devuelve los logros del jugador con su progreso y su reconocimiento. Un paso del mismo planificador los evalúa con lo que ya guardan los clears, los reportes y la evidencia del Máster, y los desbloquea una sola vez (migración `009-mission-achievements`); los títulos y las insignias quedan registrados y los cosméticos se piden a Player/Inventory como las épicas. El catálogo aprobado son los siete logros del contrato, aprobados por el PO el 2026-09-24.
+## 🧱 Arquitectura
 
-**Recompensas de finalización: HU-10.4 y HU-10.5** (ver [docs/hu-10-completion-rewards.md](docs/hu-10-completion-rewards.md)). HU-10.4 define la forma congelada (`rewards.completion`) y la política pura de derechos. HU-10.5 los liquida: el cierre de HU-72 deja una entrega `PENDING` por cada derecho (XP, créditos y producto; migración `013-mission-completion-reward-deliveries`) y su línea `HU-10` en el reporte, detrás de las de HU-73, HU-09 y HU-72; un planificador propio (`MISSION_COMPLETION_REWARD_ENABLED`, apagado por defecto) acredita la XP en Player/Inventory (la misma ruta de HU-09, con origen `MISSION_COMPLETION`), los créditos en Wallet (`mission-reward`, distinta de `battle-reward`) y el producto por el mismo `inventory/grants` de la épica y el botín. Ninguna misión real lleva montos todavía (`P-HU10-2`), y `ABANDONED` y `FIRST_TIME` siguen sin liquidarse (`P-HU10-1`/`P-HU10-4`).
+Clean + Hexagonal: el dominio no conoce NestJS ni la base de datos, y ESLint lo comprueba en cada PR.
 
-**Recompensa de experiencia: HU-09** (Tasks HU-09.4 #442 y HU-09.6 #444, ver [docs/hu-09-experiencia.md](docs/hu-09-experiencia.md)). Sin rutas nuevas: el cierre de HU-72 deja una recompensa `PENDING` por **cada NPC derrotado** (migración `007-experience-rewards`) y la línea `EXPERIENCE` que la refleja en el reporte (migración `008-report-experience`), en su misma transacción y antes de pedir ninguna tirada; un segundo planificador (`EXPERIENCE_REWARD_ENABLED`, apagado por defecto) pide a Combat el lote de tiradas, calcula `10 × 1,2^(1d8)`, acredita cada derrota en Player/Inventory con su propia clave y mueve su línea del reporte en la misma escritura. El reporte publica además un bloque `experience` derivado, con la experiencia acreditada y el nivel del héroe. La cadena completa se verifica de extremo a extremo con las tres piezas reales (`npm run test:e2e:chain`). **La simulación se recorre con el doble de desarrollo porque el perfil de combate del héroe todavía no está disponible (`HU-71.2`)**: la ruta de simulación de Combat existe, pero lo primero que valida es `hero.profile.effectiveStats` y `hero.profile.subtype`, y sin la ruta interna de perfil de Player/Inventory no hay perfil real que enviarle.
+```mermaid
+flowchart LR
+  web["🎮 Web"] -->|"HTTP + token"| entrada
+  subgraph srv["🗺️ Missions"]
+    direction LR
+    entrada["Adaptadores<br/>de entrada"] --> casos["Casos de uso"] --> dominio["Dominio<br/>misión, dificultad, logros"]
+    casos --> salida["Adaptadores<br/>de salida"]
+  end
+  salida --> base[("PostgreSQL")]
+  salida -->|"simula la batalla"| comb["⚔️ Combat"]
+  salida -->|"héroe y botín"| inv["🎒 Player-Inventory"]
+  salida -->|"créditos"| wal["💰 Wallet"]
+```
 
-## Qué posee este contexto
+- **Missions no tira dados.** Combat simula y Missions guarda el resultado: las reglas de batalla existen en un solo sitio.
+- El reporte es **inmutable**: lo que pasó no se reescribe.
+- La base de datos impide que un héroe esté en dos misiones a la vez, aunque el código falle.
+- Las recompensas se entregan una vez por expedición y reintentan a los 5 s, 30 s, 2 min y 10 min.
 
-- Definiciones de misión y tablón.
-- Matrículas con su héroe, estado y temporizador.
-- Rotaciones de habilidades (hasta tres, prioridad alta, media y baja).
-- Progreso de dificultad por jugador y misión.
-- Reportes e historial de misiones, y logros otorgados.
+## 🔥 Dificultad
 
-Ningún otro servicio accede a este almacén, ni directamente ni con claves foráneas.
+|                    | Normal | Heroico | Legendario | Mítico |
+| ------------------ | :----: | :-----: | :--------: | :----: |
+| Fuerza del enemigo |   ×1   |  ×1,5   |     ×2     |  ×2,5  |
+| Enemigos extra     |   0    |    1    |     1      |   2    |
+| Furia del jefe     |   0    |    0    |     2      |   4    |
+| Botín              |   ×1   |  ×1,25  |    ×1,5    |   ×2   |
 
-## Historias de Usuario que viven aquí
+**El Templo Olvidado**, la misión del documento del juego, tiene cinco salas, 10 sombras, 5 guardianes de piedra, 3 espectros y un jefe con 100 puntos de vida. Dura 12 horas.
 
-| HU    | Historia                                                                                                                           |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| HU-70 | [Matriculación en una misión](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/55)                                |
-| HU-71 | [Configuración de rotaciones de habilidades](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/56)                 |
-| HU-72 | [Ejecución de la simulación de misión](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/57)                       |
-| HU-73 | [Encuentro aleatorio con enemigo Máster](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/58)                     |
-| HU-74 | [Generación de reporte de misión](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/59)                            |
-| HU-75 | [Niveles de dificultad escalonada de misión](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/60)                 |
-| HU-76 | [Sistema de logros y reconocimientos](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/61)                        |
-| HU-32 | [Obtención de habilidad épica mediante derrota de un Máster](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/79) |
-| HU-10 | [Otorgar experiencia y recompensas por misión completada](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/19)    |
+```mermaid
+flowchart LR
+  a["Eliges misión,<br/>héroe y dificultad"] --> b["Estimación<br/>30 simulaciones"] --> c["El héroe<br/>parte"] --> d["⚔️ Combat<br/>resuelve"] --> e["Reporte<br/>inmutable"] --> f["Experiencia,<br/>créditos y botín"]
+```
 
-## Integraciones previstas
+## 🔧 Cómo se hizo
 
-- **Combat** (síncrono, `operationId`): ejecuta la simulación con semilla, combatientes y rotaciones (HU-72, ruta implementada `POST /api/internal/v1/combat/simulations`). Toda la aleatoriedad ocurre allí.
-- **Player/Inventory** (síncrono, `operationId`): perfil de combate del héroe, compromiso `MISSION`, recompensas en ítems.
-- **Wallet** (síncrono, `operationId`): recompensas en créditos.
-- **Notifications** (ingesta HTTP): fin de misión y logros.
+Nació en el segundo sprint, a cargo de **Team Beta**. En el tercero dejó de ser una lista y se convirtió en una pantalla de juego, con mapa, avance y reporte animado.
 
-Detalle en [docs/architecture.md](docs/architecture.md).
+**Lo que se complicó**
 
-## Estructura
+- **Si tú salías de misión, yo no podía.** El bloqueo de «héroe ocupado» miraba el tipo de héroe y no al jugador. Bastaba con que alguien enviara a su Pícaro para bloquear el de todos. Lo reportó un usuario, y se corrigió hasta en el índice de la base.
+- **Probar una cadena de tres servicios.** Con dobles, todo pasaba. El CI terminó levantando Combat y Player-Inventory reales para recorrer una misión de principio a fin.
+- **Doce horas no se pueden esperar.** El tiempo entra por un puerto: en las pruebas el reloj avanza solo.
+
+## 🚀 Pruébalo en tu equipo
+
+Necesitas **Node.js 24**. Por defecto guarda en memoria, así que no hace falta Docker ni base de datos:
+
+```bash
+git clone https://github.com/Dabji/Nexus-Battle-Missions.git
+cd Nexus-Battle-Missions
+npm ci
+npm run build
+npm start
+```
+
+|                         |                                          |
+| ----------------------- | ---------------------------------------- |
+| Documentación de la API | <http://localhost:3007/api/docs>         |
+| Estado del servicio     | <http://localhost:3007/api/health/ready> |
+| Misiones                | <http://localhost:3007/api/v1/missions>  |
+
+La lista empieza vacía. Para cargar misiones de ejemplo, arranca así:
+
+```bash
+MISSIONS_EXAMPLE_CATALOG=true npm start
+```
+
+En PowerShell: `$env:MISSIONS_EXAMPLE_CATALOG='true'; npm start`
+
+<details>
+<summary><b>🧪 Pruebas</b></summary>
+
+```bash
+npm run test:unit
+npm run test:integration
+npm run test:coverage   # falla por debajo del 80 %
+npm run test:db         # PostgreSQL real con Testcontainers; requiere Docker
+```
+
+El CI ejecuta además `npm run test:e2e:chain`, que recorre una misión con Combat y Player-Inventory reales.
+
+</details>
+
+<details>
+<summary><b>📁 Estructura</b></summary>
 
 ```text
 src/
-  domain/            Entidades, objetos de valor, políticas y eventos
-  application/       Casos de uso, puertos, DTO y errores
-  adapters/
-    inbound/http/    Controladores, DTO HTTP y guards
-    outbound/        Persistencia, identidad, clientes de otros servicios
-  infrastructure/    config, observabilidad, salud, persistencia y composición
+├── domain/          Misión, dificultad, rotaciones y logros, sin dependencias
+├── application/     Casos de uso, planificador y puertos
+├── adapters/        HTTP, PostgreSQL y clientes de otros servicios
+└── infrastructure/  Configuración, migraciones, salud y arranque
 ```
 
-El dominio no importa NestJS, drivers ni adaptadores, y la aplicación depende solo de sus puertos: lo impide ESLint en CI. Los casos de uso son clases sin decoradores registradas con fábricas en `src/infrastructure/bootstrap/app.module.ts`.
+</details>
 
-## Verificación local
+## 📖 Documentación
 
-```bash
-npm ci
-npm run lint
-npm run format:check
-npm run typecheck
-npm run test:coverage
-npm run test:db        # requiere Docker: levanta PostgreSQL con Testcontainers
-npm run build
-```
+- [Guía técnica](docs/guia-tecnica.md): contratos, configuración y detalle de cada historia
+- [Misiones jugables](docs/misiones-jugables.md) · [Simulación](docs/hu-72-simulacion.md) · [Dificultad](docs/hu-75-mission-difficulty.md) · [Encuentros Máster](docs/hu-73-master.md)
+- [Reporte](docs/hu-74-reporte.md) · [Logros](docs/hu-76-logros.md) · [Recompensas](docs/hu-10-completion-rewards.md) · [Arquitectura](docs/architecture.md)
+- [🎓 Aprende con este repositorio](LEARN.md) · [Cómo contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Cambios](CHANGELOG.md)
 
-Y la **cadena de HU-09 de extremo a extremo** (Task HU-09.6), que no entra en
-`npm test` ni en `test:db` porque necesita los tres repositorios clonados juntos
-y Docker:
+## 🧩 Parte de Nexus Battles VI
 
-```bash
-npm run test:e2e:chain
-```
+|     | Repositorio                                                                | Qué hace                                   | Datos / tecnología |
+| --- | -------------------------------------------------------------------------- | ------------------------------------------ | ------------------ |
+| 🎮  | [Web](https://github.com/Dabji/Nexus-Battle-Web)                           | La aplicación: todo lo que ve el jugador   | React              |
+| 🔐  | [Account](https://github.com/Dabji/Nexus-Battle-Account)                   | Registro, sesión, roles y sanciones        | PostgreSQL         |
+| 🎒  | [Player-Inventory](https://github.com/Dabji/Nexus-Battle-Player-Inventory) | Héroes, equipamiento, cofres e inventario  | MongoDB            |
+| 📚  | [Catalog](https://github.com/Dabji/Nexus-Battle-Catalog)                   | Productos, habilidades y su administración | MongoDB            |
+| 🛒  | [Commerce](https://github.com/Dabji/Nexus-Battle-Commerce)                 | Carrito, pedidos y pago simulado           | PostgreSQL         |
+| ⚔️  | [Combat](https://github.com/Dabji/Nexus-Battle-Combat)                     | Batallas por turnos, chat e IA de combate  | MongoDB            |
+| 🗺️  | **Missions** ← estás aquí                                                  | Misiones, dificultades y recompensas       | PostgreSQL         |
+| 🏆  | [Tournament](https://github.com/Dabji/Nexus-Battle-Tournament)             | Torneos de doble eliminación               | PostgreSQL         |
+| 🔨  | [Auction](https://github.com/Dabji/Nexus-Battle-Auction)                   | Subastas, pujas y puja automática          | PostgreSQL         |
+| 💰  | [Wallet](https://github.com/Dabji/Nexus-Battle-Wallet)                     | Créditos, reservas y apuestas              | PostgreSQL         |
+| 💬  | [Community](https://github.com/Dabji/Nexus-Battle-Community)               | Comentarios, reseñas y moderación          | PostgreSQL         |
+| 🔔  | [Notifications](https://github.com/Dabji/Nexus-Battle-Notifications)       | Avisos en la campana y correos             | MongoDB            |
+| 🤖  | [Chatbot](https://github.com/Dabji/Nexus-Battle-Chatbot)                   | Asistente propio en Python, sin LLM        | PostgreSQL         |
+| ☁️  | [Infrastructure](https://github.com/Dabji/Nexus-Battle-Infrastructure)     | AWS con Terraform, ADR y despliegue        | Terraform          |
+| 📋  | [Management](https://github.com/Dabji/Nexus-Battle-Management)             | Backlog, historias de usuario y Scrum      | GitHub Projects    |
 
-Levanta la app de Missions con PostgreSQL real y arranca **Combat y
-Player/Inventory como procesos reales** sobre un MongoDB real en réplica. El
-workflow [`cadena-hu-09.yml`](.github/workflows/cadena-hu-09.yml) los clona y la
-ejecuta en CI; el reporte de ejecución queda en
-`test/e2e/out/hu-09-ejecucion-e2e.json`.
+## 👥 Quiénes lo construyeron
 
-Cobertura mínima del **80 %** en ambas suites; por debajo, el comando falla.
+<table>
+<tr>
+<td align="center" width="140"><a href="https://github.com/Dabji"><img src="https://github.com/Dabji.png?size=120" width="64" alt="Dabji" /><br /><sub><b>Dabji</b></sub></a><br /><sub>Team Alfa</sub></td>
+<td align="center" width="140"><a href="https://github.com/josemora090525"><img src="https://github.com/josemora090525.png?size=120" width="64" alt="josemora090525" /><br /><sub><b>josemora090525</b></sub></a><br /><sub>Team Alfa</sub></td>
+<td align="center" width="140"><a href="https://github.com/MEDINAX-JUAN"><img src="https://github.com/MEDINAX-JUAN.png?size=120" width="64" alt="MEDINAX-JUAN" /><br /><sub><b>MEDINAX-JUAN</b></sub></a><br /><sub>Team Beta</sub></td>
+<td align="center" width="140"><a href="https://github.com/StonksUp"><img src="https://github.com/StonksUp.png?size=120" width="64" alt="StonksUp" /><br /><sub><b>StonksUp</b></sub></a><br /><sub>Team Alfa</sub></td>
+</tr>
+</table>
 
-## Configuración
+<sub>Según el historial de este repositorio. El equipo completo, de 18 personas, está en [Nexus-Battle-Web](https://github.com/Dabji/Nexus-Battle-Web#-equipo).</sub>
 
-Ver [.env.example](.env.example). Las reglas que hacen fallar el arranque son deliberadas:
+## 📄 Licencia
 
-| Situación                                                       | Resultado                |
-| --------------------------------------------------------------- | ------------------------ |
-| `NODE_ENV=production` con `AUTH_MODE=disabled`                  | **No arranca** (ADR-004) |
-| `NODE_ENV=production` con `PERSISTENCE_DRIVER=memory`           | **No arranca** (ADR-019) |
-| `PERSISTENCE_DRIVER=postgres` sin `DATABASE_URL`                | **No arranca**           |
-| `AUTH_MODE=jwt` sin pool o cliente                              | **No arranca**           |
-| `NODE_ENV=production` con `HERO_COMMITMENTS_DRIVER=memory`      | **No arranca** (ADR-019) |
-| `NODE_ENV=production` con `HERO_ABILITIES_DRIVER=memory`        | **No arranca**           |
-| `NODE_ENV=production` con `COMBAT_SIMULATION_DRIVER=memory`     | **No arranca**           |
-| `NODE_ENV=production` con `EPIC_GRANTS_DRIVER=memory`           | **No arranca**           |
-| `MISSIONS_EXAMPLE_CATALOG=true` sin `PERSISTENCE_DRIVER=memory` | **No arranca**           |
+Código bajo [licencia MIT](LICENSE). Proyecto académico de la Universidad Pontificia Bolivariana (UPB). El arte y la marca que aparecen en las capturas se rigen por el [inventario de recursos de Web](https://github.com/Dabji/Nexus-Battle-Web/blob/main/docs/assets/inventario-activos.md).
 
-## Identidad y autorización
+---
 
-- **Toda ruta nace protegida.** El guard es global; abrir una ruta exige `@Public()`.
-- La identidad sale del token de acceso verificado contra el JWKS del pool (`aws-jwt-verify`), nunca del cuerpo ni de la URL.
-- `@Roles(...)` restringe por rol; `SUPER_ADMINISTRATOR` satisface lo que se exige a `ADMINISTRATOR`, y no al revés.
-- Las rutas `@InternalOnly()` exigen firma HMAC-SHA256 (`x-internal-service`, `x-internal-timestamp`, `x-internal-signature`) de un servicio de la lista `INTERNAL_CALLERS`. Sin secreto configurado responden `503`. Caddy bloquea `/api/internal*` desde fuera.
+<div align="center">
 
-## Sondas
+## 🇺🇸 English
 
-| Ruta                    | Semántica                                     |
-| ----------------------- | --------------------------------------------- |
-| `GET /api/health/live`  | El proceso responde. No consulta dependencias |
-| `GET /api/health/ready` | Hace ping a PostgreSQL. `503` si no responde  |
-| `GET /api/version`      | Servicio, versión y entorno                   |
+</div>
 
-## Ramas
+**Missions** sends your hero on timed expeditions in Nexus Battles VI: pick a mission and a difficulty, check your odds, and read the battle report when the hero returns.
 
-`main` y `develop` están protegidas. Todo Pull Request va a **`develop`**; `main` solo recibe la promoción completa de `develop`, y el workflow `Flujo de ramas` lo hace cumplir. Ver [CONTRIBUTING.md](CONTRIBUTING.md).
+- **No dice here:** Combat simulates every fight and Missions stores an immutable report.
+- **Four difficulties**, up to three skill rotations, and an estimate from 30 simulations before leaving.
+- **The database guards the rules:** a hero can never be on two missions at once.
+- **A real end-to-end test in CI** runs Combat and Player-Inventory, not mocks.
+- **Clean + Hexagonal**, 74 test files and an 80% coverage floor.
 
-## Licencia
+**Run it:** `npm ci && npm run build && npm start` with Node.js 24. Set `MISSIONS_EXAMPLE_CATALOG=true` to load sample missions; API docs at <http://localhost:3007/api/docs>.
 
-Licensing pending project governance.
+<details>
+<summary><b>All 15 repositories</b></summary>
+
+|     | Repository                                                                 | What it does                            | Data / tech     |
+| --- | -------------------------------------------------------------------------- | --------------------------------------- | --------------- |
+| 🎮  | [Web](https://github.com/Dabji/Nexus-Battle-Web)                           | The app: everything the player sees     | React           |
+| 🔐  | [Account](https://github.com/Dabji/Nexus-Battle-Account)                   | Sign-up, sessions, roles and sanctions  | PostgreSQL      |
+| 🎒  | [Player-Inventory](https://github.com/Dabji/Nexus-Battle-Player-Inventory) | Heroes, gear, chests and inventory      | MongoDB         |
+| 📚  | [Catalog](https://github.com/Dabji/Nexus-Battle-Catalog)                   | Products, skills and their back office  | MongoDB         |
+| 🛒  | [Commerce](https://github.com/Dabji/Nexus-Battle-Commerce)                 | Cart, orders and simulated checkout     | PostgreSQL      |
+| ⚔️  | [Combat](https://github.com/Dabji/Nexus-Battle-Combat)                     | Turn-based battles, chat and combat AI  | MongoDB         |
+| 🗺️  | **Missions** ← you are here                                                | Missions, difficulties and rewards      | PostgreSQL      |
+| 🏆  | [Tournament](https://github.com/Dabji/Nexus-Battle-Tournament)             | Double-elimination tournaments          | PostgreSQL      |
+| 🔨  | [Auction](https://github.com/Dabji/Nexus-Battle-Auction)                   | Auctions, bids and auto-bid             | PostgreSQL      |
+| 💰  | [Wallet](https://github.com/Dabji/Nexus-Battle-Wallet)                     | Credits, holds and stakes               | PostgreSQL      |
+| 💬  | [Community](https://github.com/Dabji/Nexus-Battle-Community)               | Comments, reviews and moderation        | PostgreSQL      |
+| 🔔  | [Notifications](https://github.com/Dabji/Nexus-Battle-Notifications)       | In-app alerts and emails                | MongoDB         |
+| 🤖  | [Chatbot](https://github.com/Dabji/Nexus-Battle-Chatbot)                   | In-house Python assistant, no LLM       | PostgreSQL      |
+| ☁️  | [Infrastructure](https://github.com/Dabji/Nexus-Battle-Infrastructure)     | AWS with Terraform, ADRs and deployment | Terraform       |
+| 📋  | [Management](https://github.com/Dabji/Nexus-Battle-Management)             | Backlog, user stories and Scrum         | GitHub Projects |
+
+</details>
+
+Code under the [MIT License](LICENSE). Academic project of the Universidad Pontificia Bolivariana (UPB).
